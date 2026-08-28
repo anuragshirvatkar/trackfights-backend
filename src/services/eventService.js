@@ -188,6 +188,12 @@ async function voteOnFight(eventId, fightId, pick, visitorId) {
   if (!event) throw httpError(404, "Event not found");
   const fight = event.fightCard.id(fightId);
   if (!fight) throw httpError(404, "Fight not found");
+  if (event.status === "completed") {
+    throw httpError(400, "Voting is closed for completed events");
+  }
+  if (fight.result) {
+    throw httpError(400, "Voting is closed for this fight");
+  }
 
   await FightVote.findOneAndUpdate(
     { visitorId: vid, fightId: String(fightId) },

@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const RESULT_VALUES = ["fighter1", "fighter2", "draw", "no_contest"];
+const RESULT_VALUES = ["fighter1", "fighter2", "draw", "no_contest", "cancelled"];
 const STATUS_VALUES = ["upcoming", "live", "completed"];
 
 const watchPlatformSchema = new mongoose.Schema(
